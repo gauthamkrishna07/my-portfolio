@@ -64,8 +64,8 @@ svg.ic{width:18px;height:18px;fill:currentColor}
 .tile{position:relative;aspect-ratio:1/1;border:4px solid var(--frame);background:var(--card);cursor:pointer;overflow:hidden;padding:0;text-align:left;display:block;width:100%}
 .tile .art{position:absolute;inset:0;transition:transform .5s}
 .tile:hover .art{transform:scale(1.05)}
-.tile .cap{position:absolute;inset:auto 0 0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;transform:translateY(30%);opacity:.95;transition:.3s}
-.tile:hover .cap,.tile:focus-visible .cap{transform:none}
+.tile .cap{position:absolute;inset:auto 0 0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;opacity:.95;transition:.3s}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
 .cap b{font-family:Marcellus,serif;font-weight:400;font-size:22px;display:block}
 .cap span{font-size:13px;opacity:.85}
 .art img{width:100%;height:100%;object-fit:cover;object-position:top left}
