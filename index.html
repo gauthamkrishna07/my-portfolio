@@ -17,7 +17,7 @@
 :root{--ink:#0b0910;--ink2:#120e18;--plum:#2a1435;--plum2:#3d1f4d;--gold:#d9b77a;--gold2:#f1dcab;--ivory:#f3ece0;--soft:#b3a9b8;--line:rgba(217,183,122,.18);--line2:rgba(243,236,224,.09);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--ink);color:var(--ivory);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--ink);color:var(--ivory);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 main,header,footer{position:relative;z-index:1}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.04;text-wrap:balance}
@@ -70,7 +70,7 @@ section{padding:clamp(72px,9vw,130px) 0}
 .stats{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));backdrop-filter:blur(6px)}
 .stats div{padding:16px 26px}
 .stats div+div{border-left:1px solid var(--line)}
-.stats b{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;color:var(--gold);display:block;line-height:1}
+.stats b{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;color:var(--gold);display:block;line-height:1}
 .stats span{font-size:13px;color:var(--soft)}
 .stage{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:440/600}
 .ring{position:absolute;left:50%;top:52%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(61,31,77,.9),rgba(42,20,53,.35) 60%,transparent 72%)}
@@ -99,7 +99,7 @@ section{padding:clamp(72px,9vw,130px) 0}
 .frame img{width:100%;display:block;border-radius:24px;aspect-ratio:660/790;object-fit:cover}
 .frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:24px;opacity:.5;z-index:-1}
 .since{position:absolute;left:-22px;bottom:30px;background:var(--plum);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
-.since b{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);line-height:1;display:block}
+.since b{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);line-height:1;display:block}
 .since span{font-size:13px;color:var(--soft)}
 .about p{color:var(--soft);font-size:17px;margin:16px 0 0}
 .about p strong{color:var(--ivory);font-weight:600}
@@ -120,7 +120,7 @@ section{padding:clamp(72px,9vw,130px) 0}
 .feature ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
 .feature li{display:flex;gap:12px;color:var(--ivory);font-size:15px}
 .feature li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.card{grid-column:span 2}.card:nth-child(n+4){grid-column:span 3}.card:nth-child(n+4) .art{aspect-ratio:16/8}
 .card{border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:var(--ink2);text-align:left;padding:0;cursor:pointer;transition:.35s;display:flex;flex-direction:column}
 .card:hover{border-color:var(--line);transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
 .card .art{aspect-ratio:4/3;overflow:hidden}
@@ -202,8 +202,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-@media(max-width:1000px){.links,.nav .pill{display:none}.burger{display:block}.hero .wrap,.about,.feature,.demo{grid-template-columns:minmax(0,1fr)}.stage{width:min(80%,400px);margin-top:20px}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row{grid-template-columns:56px minmax(0,1fr) 120px 44px}.row .iss{display:none}.frame{max-width:460px}}
-@media(max-width:640px){.hero{padding-top:96px}.hero .wrap{display:flex;flex-direction:column-reverse}.stage{width:78%;margin:0 auto 10px}.c1{left:-8%;top:8%}.c2{right:-8%}.stats{display:grid;width:100%}.stats div{padding:14px 12px}.stats b{font-size:28px}.cards,.does,.edu{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:46px minmax(0,1fr) 36px;gap:12px}.row .dt{display:none}.seal{width:44px;height:44px;font-size:11px}.row h3{font-size:21px}.go{width:34px!important;height:34px!important}.leg{grid-template-columns:minmax(0,1fr);padding-left:26px}.since{left:12px}.track span{font-size:24px}}
+@media(max-width:1000px){.links,.nav .pill{display:none}.burger{display:block}.hero .wrap,.about,.feature,.demo{grid-template-columns:minmax(0,1fr)}.stage{width:min(80%,400px);margin-top:20px}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card,.card:nth-child(n+4){grid-column:auto}.card:nth-child(n+4) .art{aspect-ratio:4/3}.card:last-child{grid-column:1/-1}.row{grid-template-columns:56px minmax(0,1fr) 120px 44px}.row .iss{display:none}.frame{max-width:460px}}
+@media(max-width:640px){.card:last-child{grid-column:auto}.hero{padding-top:96px}.hero .wrap{display:flex;flex-direction:column-reverse}.stage{width:78%;margin:0 auto 10px}.c1{left:-8%;top:8%}.c2{right:-8%}.stats{display:grid;width:100%}.stats div{padding:14px 12px}.stats b{font-size:28px}.cards,.does,.edu{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:46px minmax(0,1fr) 36px;gap:12px}.row .dt{display:none}.seal{width:44px;height:44px;font-size:11px}.row h3{font-size:21px}.go{width:34px!important;height:34px!important}.leg{grid-template-columns:minmax(0,1fr);padding-left:26px}.since{left:12px}.track span{font-size:24px}}
 </style>
 </head>
 <body>
@@ -264,7 +264,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="work"><div class="wrap">
  <div class="head reveal"><div><div class="kicker">Selected work</div><h2>Apps I've <em>built</em></h2></div><p class="lede" style="max-width:42ch;margin:0">Products I designed and built myself, plus brand work for Globinova.</p></div>
  <article class="feature reveal">
-  <div class="mac"><div class="bar"><i></i><i></i><i></i></div><img src="sponsor-scout.jpg" alt="Sponsor Scout app screen" loading="lazy"></div>
+  <div class="mac"><img src="sponsor-scout.jpg" alt="Sponsor Scout app screen" loading="lazy"></div>
   <div>
    <span class="tag">macOS app · Featured</span>
    <h3>Sponsor Scout</h3>
@@ -361,7 +361,7 @@ const work=[
  {t:"Globinova Brand Film",k:"Video",art:"film",d:"A 1–2 minute short-film-style brand story introducing Globinova and its purpose.",pts:[]}
 ];
 const arts={
-flight:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1435"/><stop offset="1" stop-color="#5d2e73"/></linearGradient></defs><rect width="400" height="300" fill="url(#fa)"/><g stroke="rgba(243,236,224,.08)"><path d="M0 75H400M0 150H400M0 225H400"/></g><path d="M30 230 L110 190 L170 205 L240 140 L300 160 L370 80" fill="none" stroke="#d9b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="370" cy="80" r="9" fill="#f1dcab"/><g transform="translate(205 40) rotate(-18)" fill="#f3ece0"><path d="M0 16 L72 11 L96 0 L102 5 L83 18 L104 24 L99 29 L77 24 L48 34 L40 32 L59 22 L8 22 Z"/></g><rect x="30" y="38" width="128" height="40" rx="20" fill="rgba(11,9,16,.6)" stroke="#d9b77a"/><text x="94" y="64" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="15" fill="#f1dcab">£148 → £96</text></svg>`,
+flight:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="fa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1435"/><stop offset="1" stop-color="#5d2e73"/></linearGradient></defs><rect width="400" height="300" fill="url(#fa)"/><g stroke="rgba(243,236,224,.08)"><path d="M0 75H400M0 150H400M0 225H400"/></g><path d="M30 110 L100 130 L160 115 L230 175 L300 160 L370 235" fill="none" stroke="#d9b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="370" cy="235" r="9" fill="#f1dcab"/><g transform="translate(240 30) rotate(-12)" fill="#f3ece0"><path d="M0 16 L72 11 L96 0 L102 5 L83 18 L104 24 L99 29 L77 24 L48 34 L40 32 L59 22 L8 22 Z"/></g><rect x="30" y="38" width="128" height="40" rx="20" fill="rgba(11,9,16,.6)" stroke="#d9b77a"/><text x="94" y="64" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="15" fill="#f1dcab">£148 → £96</text></svg>`,
 airline:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#120e18"/><circle cx="300" cy="90" r="56" fill="#d9b77a" opacity=".9"/><circle cx="300" cy="90" r="80" fill="none" stroke="#d9b77a" opacity=".25"/><path d="M0 230 Q200 180 400 230 V300 H0Z" fill="#2a1435"/><g transform="translate(60 120)" fill="#f3ece0"><path d="M0 32 L150 24 L200 0 L213 8 L175 36 L218 49 L208 59 L161 49 L100 69 L83 66 L123 46 L17 46 Z"/></g><text x="40" y="275" font-family="Cormorant Garamond,serif" font-style="italic" font-size="30" fill="#f1dcab">Now boarding</text></svg>`,
 story:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1a1020"/><rect x="60" y="40" width="280" height="220" rx="16" fill="#f3ece0"/><rect x="84" y="66" width="160" height="14" rx="4" fill="#2a1435"/><rect x="84" y="92" width="220" height="8" rx="3" fill="#cdbfa6"/><rect x="84" y="108" width="190" height="8" rx="3" fill="#cdbfa6"/><g font-family="ui-monospace,monospace" font-size="15" fill="#8a5a1f"><text x="84" y="160">Given</text><text x="84" y="192">When</text><text x="84" y="224">Then</text></g><rect x="146" y="150" width="160" height="8" rx="3" fill="#ddd0b8"/><rect x="146" y="182" width="120" height="8" rx="3" fill="#ddd0b8"/><rect x="146" y="214" width="140" height="8" rx="3" fill="#ddd0b8"/><circle cx="330" cy="50" r="24" fill="#d9b77a"/><path d="M319 50 l7 7 l15 -15" stroke="#1a1020" stroke-width="4" fill="none"/></svg>`,
 brand:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#f6f2fb"/><text x="200" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="44" letter-spacing="3" fill="#1f3fa8">GL<tspan fill="#f6f2fb">O</tspan>BINOVA</text><circle cx="144" cy="145" r="16" fill="none" stroke="#c2417a" stroke-width="8" stroke-dasharray="5 4"/><text x="200" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" fill="#555">Innovating Healthcare. Inspiring Life.</text></svg>`,
