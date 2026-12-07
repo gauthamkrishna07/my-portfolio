@@ -503,7 +503,7 @@ h2 em{color:var(--gold)}
 .int p{color:#cbd5e1;font-size:14px;margin:6px 0 0}
 .int .ib{position:absolute;top:18px;left:18px;font:700 11px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(5,7,13,.6);border:1px solid var(--line);backdrop-filter:blur(6px)}
 /* ===== fly-through ===== */
-.fly{position:relative;height:340vh;z-index:2;padding:0!important}
+.fly{position:relative;height:300vh;z-index:2;padding:0!important}
 .fly-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;background:#02040a}
 .sky{position:absolute;inset:0;background:linear-gradient(180deg,#020617 0%,#0b1a3a 40%,#1d2a4d 56%,#3b2a3f 64%,#5a3a2e 66%,#0d0f14 66.5%,#0a0b10 100%)}
 .fade-out{position:absolute;inset:0;z-index:9;background:var(--ink);opacity:0;pointer-events:none}
@@ -532,6 +532,54 @@ h2 em{color:var(--gold)}
 @media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)!important}.portrait-x{width:min(86%,420px);margin-top:36px}.tk3{grid-template-columns:1fr 1fr}.tk3 .tkcol:last-child{grid-column:1/-1}}
 @media(max-width:640px){.hero .wrap{display:flex!important;flex-direction:column}.portrait-x{order:-1;width:82%;margin:0 auto 30px}.tk3{grid-template-columns:1fr;padding:20px!important;gap:24px}.awards,.ints{grid-template-columns:1fr}.int{min-height:240px}.win-hole{width:80vw;height:62vh}.runway{width:340px;margin-left:-170px}.hud{gap:14px;font-size:11.5px}.fly{height:300vh}}
 @media (prefers-reduced-motion:reduce){.fly{display:none}}
+
+/* ================= AIRPORT JOURNEY ================= */
+:root{--ink:#0b0c0f;--ink2:#121418;--gold:#FFD400;--gold2:#FFE45C;--soft:#a1a1aa;--sign:#FFD400;--signink:#111}
+html,body{background:var(--ink)}
+.aurora{display:none}
+.pill.gold{background:var(--sign)!important;border-color:var(--sign)!important;color:#111!important;box-shadow:0 12px 30px -14px rgba(255,212,0,.6)!important}
+.progress{background:linear-gradient(90deg,#FFD400,#fff)!important}
+h2 em,.fly-title h2 em,.fly-end h2 em{color:var(--sign)!important}
+.head h2::after,.reveal>h2::after,.ahead h2::after{background:var(--sign)!important}
+.has-sign .kicker{display:none}
+#demo{background:transparent!important}.certs{background:transparent!important}
+/* wayfinding sign */
+.sign{display:inline-flex;align-items:stretch;border-radius:10px;overflow:hidden;margin-bottom:26px;box-shadow:0 14px 30px -18px rgba(0,0,0,.9);font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
+.sign>span{display:flex;align-items:center}
+.sg-ico{background:#111;padding:0 12px}.sg-ico svg{width:24px;height:24px;stroke:var(--sign);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sg-t{background:var(--sign);color:#111;font-weight:800;font-size:15px;padding:10px 16px;letter-spacing:.01em}
+.sg-code{background:#111;color:var(--sign);font-weight:800;font-size:15px;padding:0 14px;border-left:1px solid #333}
+.sg-arr{background:var(--sign);color:#111;font-weight:900;font-size:18px;padding:0 12px;border-left:2px solid #111;transition:transform .4s}
+.sign.in .sg-arr{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+/* panorama */
+.pano{position:fixed;left:0;right:0;bottom:0;height:min(30vh,260px);z-index:0;pointer-events:none;opacity:.2;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
+.pano svg{position:absolute;left:0;bottom:0;height:100%;width:auto;will-change:transform}
+.taxi{animation:taxi 26s linear infinite}
+@keyframes taxi{from{transform:translateX(-300px)}to{transform:translateX(4900px)}}
+.blink{animation:bl2 1.2s steps(1) infinite}@keyframes bl2{50%{opacity:.15}}
+/* route tracker */
+.route{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:44;width:min(640px,calc(100vw - 110px));background:rgba(17,17,17,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 18px 9px;transition:opacity .4s,transform .4s;font-family:Manrope,sans-serif}
+.route.hide{opacity:0;transform:translateX(-50%) translateY(30px);pointer-events:none}
+.rt-line{position:relative;height:3px;background:rgba(255,255,255,.15);border-radius:3px;margin:8px 6px 6px}
+.rt-fill{position:absolute;left:0;top:0;bottom:0;background:var(--sign);border-radius:3px;width:0}
+.rt-plane{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);color:var(--sign);font-size:18px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,212,0,.6))}
+.rt-stops{position:absolute;inset:0}
+.rt-stop{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#3f3f46;border:2px solid #111;cursor:pointer;padding:0}
+.rt-stop.done{background:var(--sign)}
+.rt-lab{display:flex;justify-content:space-between;font-size:11.5px;color:#a1a1aa;gap:8px}
+.rt-lab b{color:#fff;font-weight:700}
+.rt-lab span:last-child{color:var(--sign);font-weight:700;white-space:nowrap}
+.totop{bottom:18px!important}
+@media(max-width:640px){.route{bottom:12px;width:calc(100vw - 84px);padding:8px 14px 7px}.rt-lab{font-size:10.5px}.sign{margin-bottom:18px}.sg-t{font-size:13px;padding:8px 12px}.sg-code{font-size:13px;padding:0 10px}.pano{height:24vh}}
+/* fly at end */
+.fly-end{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:8;opacity:0;padding:0 16px}
+.fly-end h2{font-size:clamp(40px,6vw,86px);color:#fff;margin:16px 0 0;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.fly-stage{background:#02040a}
+.ft-k{color:var(--sign)!important;border-color:rgba(255,212,0,.45)!important}
+.hud b{color:var(--sign)!important}
+.contact{padding-top:60px!important}
+@media(max-width:640px){.pano{opacity:.12}}
 </style>
 </head>
 <body class="loading">
@@ -548,20 +596,9 @@ h2 em{color:var(--gold)}
 </div></header>
 <nav class="drawer" id="drawer" aria-label="Menu"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#certifications">Certifications</a><a href="#journey">Journey</a><a href="#awards">Awards</a><a href="#interests">Interests</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
 
+<div class="pano" aria-hidden="true" id="pano"></div>
+<nav class="route" id="route" aria-label="Your route through the site"><div class="rt-lab"><span>Now at <b id="rtNow">Departures hall</b></span><span id="rtNext">Next: Check-in →</span></div><div class="rt-line"><div class="rt-fill" id="rtFill"></div><div class="rt-stops" id="rtStops"></div><span class="rt-plane" id="rtPlane">✈</span></div></nav>
 <main>
-<section class="fly" id="fly" aria-label="Intro: take off into my portfolio">
- <div class="fly-stage">
-  <div class="sky" id="sky"></div>
-  <div class="stars" aria-hidden="true"></div>
-  <div class="city" aria-hidden="true"></div>
-  <div class="rw-wrap" id="rw"><div class="runway" id="runway"><i class="edge l"></i><i class="edge r"></i></div></div>
-  <div class="clouds" id="clouds" aria-hidden="true"></div>
-  <div class="fly-title" id="ftitle"><span class="ft-k">Now boarding · Flight GK 2026 · LON</span><h2>Gautham <em>Krishna</em></h2><p>Business analyst 9–5 · Developer 5–9</p></div>
-  <div class="window" id="win" aria-hidden="true"><div class="win-hole"><i class="glare"></i></div></div>
-  <div class="fade-out" id="fout"></div>
-  <div class="hud" id="hud"><span><small>ALT</small><b id="alt">0</b> ft</span><span><small>SPD</small><b id="spd">0</b> kt</span><span class="hud-msg" id="hmsg">Scroll to take off ↓</span><a href="#home" class="skip">Skip intro</a></div>
- </div>
-</section>
 <section class="hero" id="home"><div class="wrap">
  <div>
   <div class="nm">
@@ -685,6 +722,19 @@ h2 em{color:var(--gold)}
  </div>
 </div></section>
 
+<section class="fly" id="fly" aria-label="Take-off">
+ <div class="fly-stage">
+  <div class="sky" id="sky"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="city" aria-hidden="true"></div>
+  <div class="rw-wrap" id="rw"><div class="runway" id="runway"><i class="edge l"></i><i class="edge r"></i></div></div>
+  <div class="clouds" id="clouds" aria-hidden="true"></div>
+  <div class="fly-title" id="ftitle"><span class="ft-k">Final call · Gate GK26 · Runway 27L</span><h2>Cleared for <em>take-off</em></h2><p>Keep scrolling to fly.</p></div>
+  <div class="fly-end" id="fend"><span class="ft-k">Cruising altitude · 36,000 ft</span><h2>Thanks for flying with me.<br>Next stop: <em>your team.</em></h2></div>
+  <div class="fade-out" id="fout"></div>
+  <div class="hud" id="hud"><span><small>ALT</small><b id="alt">0</b> ft</span><span><small>SPD</small><b id="spd">0</b> kt</span><span class="hud-msg" id="hmsg">Lined up on the runway</span></div>
+ </div>
+</section>
 <section class="contact" id="contact"><div class="wrap">
  <div class="kicker" style="justify-content:center;position:relative">Let's talk</div>
  <h2>Let's build something <em>that ships.</em></h2>
@@ -956,10 +1006,23 @@ const awards=[
 ];
 $('awlist').innerHTML=awards.map((a,i)=>`<article class="aw reveal" style="transition-delay:${i*80}ms">${a.n?`<span class="cnt">${esc(a.n)}</span>`:''}${medal(a.c[0],a.c[1])}<h3>${esc(a.t)}</h3><div class="org">${esc(a.o)}</div><p>${esc(a.d)}</p></article>`).join('');
 const intArt={
-bad:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a3a"/><stop offset="1" stop-color="#14306e"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib1)"/><g transform="translate(175 92) rotate(-30) scale(.78)"><ellipse rx="46" ry="60" fill="none" stroke="#c6f432" stroke-width="7"/><g stroke="#c6f432" stroke-opacity=".5" stroke-width="1.2">${Array.from({length:9},(_,i)=>`<line x1="${-40+i*10}" y1="-56" x2="${-40+i*10}" y2="56"/><line x1="-44" y1="${-50+i*12.5}" x2="44" y2="${-50+i*12.5}"/>`).join('')}</g><rect x="-5" y="60" width="10" height="55" rx="4" fill="#e2e8f0"/></g><g transform="translate(70 70) rotate(-25)"><path d="M0 0 L-14 -32 L14 -32Z" fill="#fff"/><circle r="8" fill="#c6f432"/></g></svg>`,
-foot:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#166534"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib2)"/><g fill="#15803d">${Array.from({length:6},(_,i)=>`<rect x="${i*50}" width="25" height="300" opacity=".5"/>`).join('')}</g><circle cx="150" cy="300" r="80" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/><g transform="translate(150 105) scale(.85)"><circle r="56" fill="#fff"/><path d="M0-20l19 14-7 22h-24l-7-22z" fill="#111"/><path d="M0-56v18M53-17l-17 6M33 45l-10-14M-33 45l10-14M-53-17l17 6" stroke="#111" stroke-width="5"/></g></svg>`,
-cric:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78350f"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib3)"/><g transform="translate(120 105) rotate(-35) scale(.8)"><rect x="-22" y="-100" width="44" height="150" rx="10" fill="#fde68a"/><rect x="-8" y="50" width="16" height="45" rx="6" fill="#1f2937"/><rect x="-22" y="-100" width="10" height="150" fill="#fcd34d"/></g><g transform="translate(222 90)"><circle r="24" fill="#dc2626"/><path d="M-20 -10 Q0 4 20 -10M-20 10 Q0 -4 20 10" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="3 3"/></g><g fill="#fef3c7"><rect x="210" y="120" width="8" height="60" rx="3"/><rect x="226" y="120" width="8" height="60" rx="3"/><rect x="242" y="120" width="8" height="60" rx="3"/><rect x="208" y="114" width="44" height="6" rx="3"/></g></svg>`,
-chess:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#111827"/><g>${Array.from({length:36},(_,i)=>{const x=i%6,y=Math.floor(i/6);return (x+y)%2?`<rect x="${x*50}" y="${y*50}" width="50" height="50" fill="#1f2937"/>`:''}).join('')}</g><g transform="translate(150 100) scale(.82)"><path d="M-40 70h80l-8-18h-64z" fill="#F472B6"/><path d="M-30 52c4-26 0-40-10-56 14-6 18-22 32-40 4 10 2 16 8 22 18 4 34 22 34 44-10 8-22 6-30 0-4 10 4 20 2 30z" fill="#F472B6"/><circle cx="2" cy="-14" r="4" fill="#111827"/></g></svg>`
+bad:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a3a"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib1)"/><path d="M0 230 L300 170" stroke="#fff" stroke-opacity=".15" stroke-width="2"/><rect x="146" y="120" width="8" height="80" fill="#fff" opacity=".5"/><path d="M60 128 H240" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 4"/>
+<g transform="translate(52 120)"><g><animateTransform attributeName="transform" type="rotate" values="20;-35;20" keyTimes="0;.15;1" dur="2.4s" repeatCount="indefinite"/><ellipse cx="0" cy="-34" rx="18" ry="24" fill="none" stroke="#c6f432" stroke-width="4"/><rect x="-2.5" y="-10" width="5" height="40" rx="2" fill="#e2e8f0"/></g></g>
+<g transform="translate(248 120)"><g><animateTransform attributeName="transform" type="rotate" values="-20;-20;35;-20" keyTimes="0;.45;.6;1" dur="2.4s" repeatCount="indefinite"/><ellipse cx="0" cy="-34" rx="18" ry="24" fill="none" stroke="#f472b6" stroke-width="4"/><rect x="-2.5" y="-10" width="5" height="40" rx="2" fill="#e2e8f0"/></g></g>
+<g><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" path="M62 86 Q150 -20 238 86"/><path d="M8 0 L-10 -7 L-10 7Z" fill="#fff"/><circle r="4" fill="#c6f432"/></g></svg>`,
+foot:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib2)"/><g fill="#15803d" opacity=".55">${Array.from({length:6},(_,i)=>`<rect x="${i*50}" width="25" height="300"/>`).join('')}</g><g stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none"><rect x="200" y="70" width="80" height="70"/><path d="M200 70 L215 85 H280 M215 85 V140" stroke-opacity=".35"/></g><g stroke="#fff" stroke-opacity=".25">${Array.from({length:6},(_,i)=>`<line x1="${215+i*12}" y1="85" x2="${215+i*12}" y2="140"/>`).join('')}</g>
+<ellipse cx="0" cy="182" rx="22" ry="6" fill="#000" opacity=".3"><animate attributeName="cx" values="60;150;240;240" keyTimes="0;.45;.7;1" dur="2.6s" repeatCount="indefinite"/><animate attributeName="rx" values="22;10;16;16" keyTimes="0;.45;.7;1" dur="2.6s" repeatCount="indefinite"/></ellipse>
+<g><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M60 160 Q150 20 240 110"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="720" dur="2.6s" repeatCount="indefinite"/><circle r="22" fill="#fff"/><path d="M0-8l7.6 5.5-2.9 9H-4.7l-2.9-9z" fill="#111"/><path d="M0-22v8M21-7l-7 2.5M13 18l-4.2-6M-13 18l4.2-6M-21-7l7 2.5" stroke="#111" stroke-width="2.5"/></g></g>
+<text x="240" y="60" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="22" fill="#fde047" opacity="0">GOAL!<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.68;.72;.92;1" dur="2.6s" repeatCount="indefinite"/></text></svg>`,
+cric:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib3)"/><path d="M40 190 L260 150 L260 175 L40 215Z" fill="#fcd34d" opacity=".2"/>
+<g fill="#fef3c7"><rect x="222" y="98" width="7" height="62" rx="3"/><rect x="236" y="98" width="7" height="62" rx="3"/><rect x="250" y="98" width="7" height="62" rx="3"/></g>
+<g fill="#fde68a"><rect x="220" y="92" width="18" height="5" rx="2.5"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-14 -40;-14 -40" keyTimes="0;.55;.75;1" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;.55;.9;1" dur="2.8s" repeatCount="indefinite"/></rect><rect x="240" y="92" width="18" height="5" rx="2.5"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;16 -36;16 -36" keyTimes="0;.55;.75;1" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;.55;.9;1" dur="2.8s" repeatCount="indefinite"/></rect></g>
+<g><animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="spline" keySplines=".3 0 .7 1;0 0 1 1" path="M30 60 Q130 40 160 170 Q190 140 238 120"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="-1080" dur="2.8s" repeatCount="indefinite"/><circle r="12" fill="#dc2626"/><path d="M-10 -4 Q0 2 10 -4M-10 4 Q0 -2 10 4" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/></g></g>
+<g transform="translate(70 120) rotate(-30)"><g><animateTransform attributeName="transform" type="rotate" values="0;0;-35;0" keyTimes="0;.3;.4;1" dur="2.8s" repeatCount="indefinite"/><rect x="-11" y="-60" width="22" height="80" rx="6" fill="#fde68a"/><rect x="-4" y="18" width="8" height="30" rx="3" fill="#1f2937"/></g></g></svg>`,
+chess:`<svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ib4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs><rect width="300" height="300" fill="url(#ib4)"/><g transform="translate(30 10) skewX(-12) scale(1 .7)"><g>${Array.from({length:36},(_,i)=>{const x=i%6,y=Math.floor(i/6);return `<rect x="${x*42}" y="${y*42}" width="42" height="42" fill="${(x+y)%2?'#312e81':'#c4b5fd'}" opacity="${(x+y)%2?.9:.35}"/>`}).join('')}</g></g>
+<rect x="0" y="0" width="40" height="30" rx="6" fill="#fde047" opacity="0"><animate attributeName="opacity" values="0;0;.5;0" keyTimes="0;.5;.6;1" dur="3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="180 70" dur="3s" repeatCount="indefinite"/></rect>
+<g><animateTransform attributeName="transform" type="translate" values="80 160;80 160;80 90;180 70;180 70" keyTimes="0;.15;.35;.55;1" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;.4 0 .2 1;0 0 1 1"/><g transform="scale(.55)"><ellipse cx="0" cy="68" rx="40" ry="8" fill="#000" opacity=".3"/><path d="M-40 70h80l-8-18h-64z" fill="#F472B6"/><path d="M-30 52c4-26 0-40-10-56 14-6 18-22 32-40 4 10 2 16 8 22 18 4 34 22 34 44-10 8-22 6-30 0-4 10 4 20 2 30z" fill="#F472B6"/><circle cx="2" cy="-14" r="4" fill="#1e1b4b"/></g></g>
+<g transform="translate(190 160) scale(.45)"><path d="M-36 70h72l-6-16h-60z" fill="#e2e8f0"/><path d="M-22 54 L-14 -10 H14 L22 54Z" fill="#e2e8f0"/><circle cy="-22" r="16" fill="#e2e8f0"/><animate attributeName="opacity" values="1;1;.3;1" keyTimes="0;.55;.7;1" dur="3s" repeatCount="indefinite"/></g></svg>`
 };
 const ints=[
  {t:"Badminton",k:"Weekly",d:"My favourite way to switch off, and the reason I built Ace Smash to track our league.",a:"bad"},
@@ -967,35 +1030,60 @@ const ints=[
  {t:"Cricket",k:"Since childhood",d:"Grew up playing in Kerala; still my go-to sport to watch.",a:"cric"},
  {t:"Chess",k:"District #2",d:"Runner-up at Kerala district level. Strategy on the board, strategy at work.",a:"chess"}
 ];
-$('intlist').innerHTML=ints.map((x,i)=>`<article class="int reveal" style="transition-delay:${i*90}ms"><div class="ib-art">${intArt[x.a]}</div><span class="ib">${esc(x.k)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('');
+$('intlist').innerHTML=ints.map((x,i)=>`<article class="int reveal" style="transition-delay:${i*90}ms"><div class="ib-art">${intArt[x.a]}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('');
 document.querySelectorAll('#awlist .reveal,#intlist .reveal').forEach(el=>ro.observe(el));
 
-/* ===== fly-through ===== */
+/* ===== take-off at the end ===== */
 const fly=$('fly');
 if(fly&&!RM){
  const cl=$('clouds'),CL=[];
  for(let i=0;i<18;i++){const d=document.createElement('div');d.className='cloud';cl.appendChild(d);CL.push({el:d,x:(Math.random()*2-1)*900,y:(Math.random()*2-1)*420,z:i/18,s:.6+Math.random()*.9})}
- const rw=$('runway'),rwW=$('rw'),ft=$('ftitle'),win=document.querySelector('.win-hole'),sky=$('sky'),alt=$('alt'),spd=$('spd'),hmsg=$('hmsg');
+ const rw=$('runway'),rwW=$('rw'),ft=$('ftitle'),fe=$('fend'),sky=$('sky'),alt=$('alt'),spd=$('spd'),hmsg=$('hmsg'),city=document.querySelector('.fly .city');
  const cl01=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
- const fstep=()=>{const r=fly.getBoundingClientRect();const tot=fly.offsetHeight-innerHeight;if(r.bottom<0)return;const p=cl01(-r.top/tot);
-  // runway rush + takeoff
-  const roll=cl01(p/.4),lift=ease(cl01((p-.3)/.25));
+ const fstep=()=>{const r=fly.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const tot=fly.offsetHeight-innerHeight;const p=cl01(-r.top/tot);
+  const roll=cl01(p/.42),lift=ease(cl01((p-.32)/.25));
   rw.style.backgroundPosition=`50% ${roll*2600}px, 0 0`;rw.querySelectorAll('.edge').forEach(e=>e.style.backgroundPosition=`0 ${roll*2600}px`);
   rwW.style.transform=`translateY(${lift*70}vh) rotate(${lift*-4}deg)`;rwW.style.opacity=1-lift;
-  sky.style.transform=`translateY(${lift*30}%) scale(${1+lift*.15})`;document.querySelector('.city').style.transform=`translateY(${lift*40}vh)`;
-  // title
-  const tf=cl01((p-.05)/.22);ft.style.opacity=1-tf;ft.style.transform=`translateZ(0) scale(${1+tf*.6}) translateY(${-tf*40}px)`;
-  // clouds
-  const cp=cl01((p-.35)/.5);
-  CL.forEach(c=>{if(cp<=0||cp>=1){c.el.style.opacity=0;return}let z=(c.z+cp*1.8)%1;const sc=.15+z*z*6;const o=z<.1?z*10:(z>.85?(1-z)/.15:1);c.el.style.opacity=(o*.6).toFixed(3);c.el.style.transform=`translate(${c.x*z*1.4}px,${c.y*z*1.2}px) scale(${sc*c.s})`});
-  // window zoom-through
-  const wz=ease(cl01((p-.78)/.22));win.style.transform=`scale(${1+wz*7})`;
-  $('hud').style.opacity=1-cl01((p-.8)/.1);$('fout').style.opacity=cl01((p-.9)/.1);
-  alt.textContent=Math.round(lift*36000*Math.min(1,cp*1.4+lift*.3)).toLocaleString();spd.textContent=Math.round(Math.min(1,roll*1.1)*160+lift*320);
-  hmsg.textContent=p<.05?'Scroll to take off ↓':p<.32?'Rolling down the runway…':p<.6?'Wheels up':p<.8?'Climbing through the clouds':'Arriving at the portfolio';
+  sky.style.transform=`translateY(${lift*30}%) scale(${1+lift*.15})`;city.style.transform=`translateY(${lift*40}vh)`;
+  const tf=cl01((p-.04)/.2);ft.style.opacity=1-tf;ft.style.transform=`scale(${1+tf*.5}) translateY(${-tf*40}px)`;
+  const cp=cl01((p-.38)/.45);
+  CL.forEach(c=>{if(cp<=0||cp>=1){c.el.style.opacity=0;return}const z=(c.z+cp*1.8)%1;const sc=.15+z*z*6;const o=z<.1?z*10:(z>.85?(1-z)/.15:1);c.el.style.opacity=(o*.6).toFixed(3);c.el.style.transform=`translate(${c.x*z*1.4}px,${c.y*z*1.2}px) scale(${sc*c.s})`});
+  const ef=ease(cl01((p-.8)/.15));fe.style.opacity=ef;fe.style.transform=`translateY(${(1-ef)*40}px) scale(${.9+ef*.1})`;
+  $('fout').style.opacity=cl01((p-.94)/.06)*.9;$('hud').style.opacity=1-cl01((p-.85)/.1);
+  alt.textContent=Math.round(Math.min(1,lift*.4+cp*.8)*36000).toLocaleString();spd.textContent=Math.round(Math.min(1,roll*1.1)*160+lift*320);
+  hmsg.textContent=p<.04?'Lined up on runway 27L':p<.34?'Rolling…':p<.55?'V1 · rotate · wheels up':p<.82?'Climbing through the clouds':'Cruising altitude reached';
  };
  addEventListener('scroll',fstep,{passive:true});addEventListener('resize',fstep);fstep();
 }
+
+/* ===== airport journey ===== */
+const IC={bag:'<path d="M6 8h12v12H6z"/><path d="M9 8V5h6v3M9 20v1M15 20v1"/>',pass:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',gate:'<path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-7h6v7"/>',lounge:'<path d="M5 11h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 12h2a2 2 0 0 1 0 4h-2M8 4c0 2 2 2 2 4M12 4c0 2 2 2 2 4"/>',board:'<rect x="3" y="5" width="18" height="12" rx="1"/><path d="M6 9h5M6 13h8M15 9h3"/><path d="M8 21h8"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',plane:'<path d="M2 16l20-6-2-3-7 2-5-5H6l3 6-5 2-2-2H1z"/>',arr:'<path d="M4 4h16v16H4z"/><path d="M9 12h7M13 9l3 3-3 3"/>'};
+const STOPS=[['toolkit','Check-in','A','bag'],['about','Passport control','B','pass'],['work','Gates','C','gate'],['certifications','Lounge','D','lounge'],['journey','Departures board','E','board'],['awards','Hall of fame','F','trophy'],['interests','Duty free','G','shop'],['demo','Information desk','H','info'],['education','Origin','I','cap'],['fly','Take-off','J','plane'],['contact','Arrivals','K','arr']];
+const SIGNTXT={toolkit:'Check-in · Toolkit',about:'Passport control · About',work:'Gates · Apps I built',certifications:'Lounge · Certifications',journey:'Departures · Experience',awards:'Hall of fame · Awards',interests:'Duty free · Interests',demo:'Information desk · Demo',education:'Origin · Education',contact:'Arrivals · Contact'};
+STOPS.forEach(([id,l,c,ic])=>{const sec=$(id);if(!sec||id==='fly')return;const w=sec.querySelector('.wrap')||sec;sec.classList.add('has-sign');const d=document.createElement('div');d.className='sign reveal';d.innerHTML=`<span class="sg-ico"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><span class="sg-t">${esc(SIGNTXT[id]||l)}</span><span class="sg-code">${c}</span><span class="sg-arr">→</span>`;w.insertBefore(d,w.firstChild);ro.observe(d)});
+const hs0=$('home').querySelector('.nm');if(hs0){const d=document.createElement('div');d.className='sign';d.style.marginBottom='18px';d.innerHTML=`<span class="sg-ico"><svg viewBox="0 0 24 24">${IC.plane}</svg></span><span class="sg-t">Departures · Terminal GK</span><span class="sg-arr">↓</span>`;hs0.insertBefore(d,hs0.firstChild)}
+/* panorama */
+const PW=4800,PH=300;let pv=`<svg viewBox="0 0 ${PW} ${PH}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="262" width="${PW}" height="38" fill="#1f2937"/><g stroke="#FFD400" stroke-opacity=".7" stroke-width="3" stroke-dasharray="30 30"><line x1="0" y1="282" x2="${PW}" y2="282"/></g>`;
+for(let x=0;x<PW;x+=1200){pv+=`<rect x="${x+40}" y="120" width="1100" height="142" fill="#111827"/><rect x="${x+40}" y="112" width="1100" height="10" fill="#374151"/>`;for(let wx=x+60;wx<x+1120;wx+=26)pv+=`<rect x="${wx}" y="135" width="18" height="110" fill="#1e3a5f" opacity=".85"/>`;pv+=`<text x="${x+90}" y="104" font-family="Manrope,sans-serif" font-weight="800" font-size="26" fill="#6b7280">TERMINAL GK · ${['A','B','C','D'][x/1200|0]}</text>`;}
+pv+=`<g transform="translate(2350 20)"><rect x="20" y="40" width="26" height="202" fill="#1f2937"/><path d="M0 40 L66 40 L56 0 L10 0Z" fill="#374151"/><rect x="8" y="8" width="50" height="22" fill="#60a5fa" opacity=".6"/><circle class="blink" cx="33" cy="-6" r="5" fill="#ef4444"/></g>`;
+const plane=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 22 L190 22 Q215 22 222 30 Q215 38 190 38 L10 38 Q0 38 0 30Z" fill="${f}"/><path d="M20 22 L0 -12 L22 -12 L50 22Z" fill="${f}"/><path d="M90 30 L130 30 L150 62 L135 62Z" fill="${f}" opacity=".85"/><g fill="#93c5fd" opacity=".7">${Array.from({length:12},(_,i)=>`<rect x="${70+i*10}" y="26" width="5" height="4" rx="1"/>`).join('')}</g></g>`;
+[[300,'#e5e7eb'],[1500,'#f3f4f6'],[2900,'#e5e7eb'],[3900,'#f9fafb']].forEach(([x,f],i)=>{pv+=`<rect x="${x+180}" y="160" width="140" height="16" fill="#4b5563"/>`+plane(x,195,.9,f)});
+pv+=`<g class="taxi">${plane(0,222,.55,'#FFD400')}</g></svg>`;
+$('pano').innerHTML=pv;const panoSvg=$('pano').querySelector('svg');
+/* route tracker */
+const rt=$('route'),rtFill=$('rtFill'),rtPlane=$('rtPlane'),rtNow=$('rtNow'),rtNext=$('rtNext'),rtStops=$('rtStops');
+const secEls=STOPS.map(([id])=>$(id)).filter(Boolean);
+rtStops.innerHTML=STOPS.map(([id,l],i)=>`<button class="rt-stop" data-i="${i}" aria-label="Go to ${esc(l)}" style="left:${(i/(STOPS.length-1))*100}%"></button>`).join('');
+rtStops.querySelectorAll('.rt-stop').forEach(b=>b.addEventListener('click',()=>{const el=$(STOPS[+b.dataset.i][0]);if(el)scrollTo({top:el.offsetTop-70,behavior:RM?'auto':'smooth'})}));
+const rstep=()=>{const y=scrollY+innerHeight*.45;let idx=-1,frac=0;
+ for(let i=0;i<STOPS.length;i++){const el=$(STOPS[i][0]);if(el&&el.offsetTop<=y){idx=i;const nx=$(STOPS[i+1]?.[0]||'');const end=nx?nx.offsetTop:el.offsetTop+el.offsetHeight;frac=Math.max(0,Math.min(1,(y-el.offsetTop)/(end-el.offsetTop||1)))}}
+ const pos=idx<0?0:Math.min(1,(idx+frac)/(STOPS.length-1));rtFill.style.width=pos*100+'%';rtPlane.style.left=pos*100+'%';
+ rtStops.querySelectorAll('.rt-stop').forEach((b,i)=>b.classList.toggle('done',i<=idx));
+ rtNow.textContent=idx<0?'Departures hall':STOPS[idx][1];rtNext.textContent=STOPS[idx+1]?`Next: ${STOPS[idx+1][1]} →`:'Welcome!';
+ const f=$('fly').getBoundingClientRect();rt.classList.toggle('hide',f.top<innerHeight*.5&&f.bottom>innerHeight*.5);
+ if(panoSvg&&!RM){const tot=document.documentElement.scrollHeight-innerHeight;const pw=panoSvg.getBoundingClientRect().width;panoSvg.style.transform=`translateX(${-(scrollY/tot)*(pw-innerWidth)}px)`}
+ $('pano').style.opacity=(f.top<innerHeight&&f.bottom>0)?0:'';};
+addEventListener('scroll',rstep,{passive:true});addEventListener('resize',rstep);rstep();
 }
 </script>
 </body>
