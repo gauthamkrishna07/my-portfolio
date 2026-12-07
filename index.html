@@ -459,7 +459,6 @@ body.ready .avatar{opacity:1;transform:none;transition-delay:.1s}
 .par{will-change:transform}
 @media (prefers-reduced-motion:reduce){.wipe{clip-path:none!important}.kb img{animation:none}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body class="loading">
 <div class="loader" id="loader" aria-hidden="true"><div class="lmono">GK</div><div class="lbar"><i></i></div></div>
@@ -818,7 +817,7 @@ setInterval(()=>{if(RM)return;const b=document.querySelectorAll('.flaps');b.forE
 
 /* ===== smooth scroll ===== */
 let lenis=null;
-if(!RM&&window.Lenis){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+if(false&&window.Lenis){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:-70})}));
  tt.onclick=null;tt.addEventListener('click',e=>{e.stopImmediatePropagation();lenis.scrollTo(0)},true);
  new MutationObserver(()=>{modal.classList.contains('open')?lenis.stop():lenis.start()}).observe(modal,{attributes:true,attributeFilter:['class']});
@@ -829,7 +828,7 @@ const hs=$('hscroll'),track=$('cards'),hbar=$('hbar'),hcount=$('hcount');
 const hcards=[...track.children];hcards.forEach(c=>{c.classList.remove('reveal');c.classList.add('in')});
 const wide=()=>innerWidth>=1000&&!RM;
 let hmax=0;
-const hsize=()=>{if(!wide()){hs.classList.add('static');hs.style.height='';track.style.transform='';return}hs.classList.remove('static');hmax=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=(innerHeight+hmax)+'px'};
+const hsize=()=>{if(!wide()){hs.classList.add('static');hs.style.height='';track.style.transform='';return}hs.classList.remove('static');hmax=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=(innerHeight+hmax*.55)+'px'};
 const hupdate=()=>{if(!wide())return;const r=hs.getBoundingClientRect();const p=Math.max(0,Math.min(1,-r.top/(hs.offsetHeight-innerHeight||1)));track.style.transform=`translate3d(${-p*hmax}px,0,0)`;hbar.style.transform=`scaleX(${p})`;
  const cx=innerWidth/2;let best=0,bd=1e9;hcards.forEach((c,i)=>{const b=c.getBoundingClientRect();const d=(b.left+b.width/2-cx)/innerWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}const a=c.querySelector('.art');if(a)a.style.transform=`translateX(${d*-40}px) scale(1.08)`;c.style.transform=`perspective(1200px) rotateY(${d*-10}deg) scale(${1-Math.min(.08,Math.abs(d)*.12)})`});
  hcount.textContent=String(best+1).padStart(2,'0')+' / '+String(hcards.length).padStart(2,'0')};
