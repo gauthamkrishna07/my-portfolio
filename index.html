@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Gautham Krishna">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F4EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -458,6 +458,126 @@ body.ready .avatar{opacity:1;transform:none;transition-delay:.1s}
 .bigline span b{color:#fff;-webkit-text-stroke:0;font-weight:800}
 .par{will-change:transform}
 @media (prefers-reduced-motion:reduce){.wipe{clip-path:none!important}.kb img{animation:none}}
+
+/* ================= THEME: Sand & Crimson (airline premium) ================= */
+:root{--ink:#F4EFE6;--ink2:#EDE5D8;--plum:#E7DDCC;--plum2:#DCCFBB;--gold:#B4161B;--gold2:#D4252B;--ivory:#16130F;--soft:#5F574B;--line:rgba(22,19,15,.16);--line2:rgba(22,19,15,.09);--card:#FFFDF8;--crim:#B4161B;--sand:#C9A97A;color-scheme:light}
+html,body{background:var(--ink)!important;color:var(--ivory)}
+body::before{opacity:.035}
+.aurora i{opacity:.16!important}
+.aurora i:nth-child(1){background:#E7C9A0!important}.aurora i:nth-child(2){background:#E8B4B0!important}.aurora i:nth-child(3){background:#D9CBB4!important}
+.loader{background:#F4EFE6!important}.lmono{color:#B4161B!important}.lbar{background:rgba(22,19,15,.12)!important}.lbar i{background:#B4161B!important}
+.progress{background:linear-gradient(90deg,#B4161B,#C9A97A)!important}
+.cursor{border-color:#B4161B!important;mix-blend-mode:normal!important}.cursor.big{background:rgba(180,22,27,.12)!important}.cursor-dot{background:#B4161B!important;mix-blend-mode:normal!important}
+h1,h2,h3{color:var(--ivory)}
+h1 em,h2 em{color:var(--crim)!important}
+.hero h1 em{background:linear-gradient(110deg,#B4161B 30%,#E0656A 45%,#B4161B 60%)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.kicker{color:var(--crim)!important}.kicker::before{background:var(--crim)!important}
+.lede,.intro,.about p,.feature p,.card p,.leg p,.ecard p,.mbody p,.mbody li{color:var(--soft)!important}
+.intro strong,.about p strong{color:var(--ivory)!important}
+/* nav */
+.nav.scrolled{background:rgba(244,239,230,.86)!important;border-bottom:1px solid var(--line2)!important}
+.mono b{border-color:var(--crim)!important;color:var(--crim)!important}.mono span{color:var(--ivory)}
+.links a{color:var(--soft)!important}.links a.on,.links a:hover{color:var(--crim)!important}
+.burger{border-color:var(--line)!important}.burger i{background:var(--ivory)!important}
+.drawer{background:rgba(244,239,230,.98)!important}.drawer a{color:var(--ivory)}
+/* buttons */
+.pill{border-color:var(--ivory)!important;color:var(--ivory)!important}
+.pill.gold{background:var(--crim)!important;border-color:var(--crim)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(180,22,27,.6)!important}
+.pill.line:hover{background:rgba(22,19,15,.06)!important}
+.pill::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)!important}
+.socials a{border-color:var(--line)!important}
+.socials .s-gh{background:#16130F!important;border-color:#16130F!important;color:#fff!important}
+.socials .s-gm{background:#fff!important}
+.totop{background:#fff!important;color:var(--ivory)!important;border-color:var(--line)!important}.totop:hover{background:var(--crim)!important;color:#fff!important}
+/* hero */
+.hero::before{background:radial-gradient(closest-side,rgba(201,169,122,.35),transparent)!important}
+.hi{color:var(--soft)}
+.board .brow{background:linear-gradient(180deg,#1E1B17,#12100D)!important;border-color:#2a2520!important;box-shadow:0 18px 40px -24px rgba(22,19,15,.6)}
+.bl{color:#F4EFE6!important}.bsub{color:#A99F90!important}
+.term{background:#16130F!important;border-color:#2a2520!important}
+.stats{border-color:var(--line)!important;background:#FFFDF8!important;box-shadow:0 18px 40px -30px rgba(22,19,15,.5)}
+.stats div+div{border-color:var(--line)!important}.stats b{color:var(--crim)!important}.stats span{color:var(--soft)!important}
+.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:center}
+.portrait-x{position:relative;margin:0;justify-self:center;width:min(100%,500px);aspect-ratio:1/1.12}
+.px-ring{position:absolute;inset:-18px -18px auto auto;width:62%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(180,22,27,.35);animation:spin 50s linear infinite;z-index:0}
+.px-frame{position:absolute;inset:0;border-radius:260px 260px 28px 28px;overflow:hidden;background:#E5DCCC;box-shadow:0 50px 90px -40px rgba(22,19,15,.55),0 0 0 10px #FFFDF8,0 0 0 11px var(--line);z-index:1}
+.px-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.portrait-x:hover .px-frame img{transform:scale(1.04)}
+.px-pass{position:absolute;z-index:2;left:-34px;bottom:34px;background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px -24px rgba(22,19,15,.55);display:grid;gap:4px;min-width:230px;animation:float 6s ease-in-out infinite}
+.px-pass::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:18px 0 0 18px;background:var(--crim)}
+.pp-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.px-pass b{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--ivory)}
+.pp-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0}
+.pp-row>span:not(.pp-plane){font:800 22px/1 Manrope,sans-serif;color:var(--ivory);display:flex;flex-direction:column}
+.pp-row i{font-style:normal;font-size:10px;font-weight:600;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.pp-plane{color:var(--crim);font-size:18px;flex:1;text-align:center;position:relative}
+.pp-plane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed rgba(180,22,27,.4);z-index:-1}
+/* toolkit band */
+.tkband{padding-top:40px}
+.tkband .profile{width:100%;max-width:none;background:#FFFDF8!important;border:1px solid var(--line)!important;border-radius:28px;box-shadow:0 30px 60px -40px rgba(22,19,15,.45)!important}
+.tkband .profile::before{display:none}
+.tk3{display:grid;grid-template-columns:1fr 1.15fr .9fr;gap:34px;padding:30px!important}
+.tkh span{color:var(--ivory)!important}.tkh small{color:var(--soft)!important}
+.lg{border-color:var(--line2)!important;background:#F8F3EA}
+.lg span{color:var(--soft)!important}
+.lg:hover{background:#fff!important;box-shadow:0 12px 24px -16px rgba(22,19,15,.5)}
+.ba span{border-color:var(--line)!important;color:var(--ivory)!important;background:#F8F3EA}
+.ba span:hover{background:var(--crim)!important;color:#fff!important;border-color:var(--crim)!important}
+/* aws text dark on light */
+.lg[title="AWS"] text{fill:#232F3E!important}
+/* tapes & big lines */
+.t1{background:var(--crim)!important;color:#fff!important}.t1 .run i{color:#fff!important}
+.t2{background:#16130F!important;border-color:#16130F!important}
+.bigline span{-webkit-text-stroke:1px rgba(22,19,15,.25)!important}.bigline span b{color:var(--crim)!important}
+/* about */
+.does div{background:#FFFDF8!important;border-color:var(--line2)!important}.does b{color:var(--ivory)}.does span{color:var(--soft)!important}
+.ahead h2::after,.head h2::after,.reveal>h2::after{background:linear-gradient(90deg,var(--crim),var(--sand))!important}
+/* work */
+.feature{background:linear-gradient(#FFFDF8,#FFFDF8) padding-box,conic-gradient(from var(--ang,0deg),#B4161B,#C9A97A,#16130F,#C9A97A,#B4161B) border-box!important}
+.feature h3{color:var(--ivory)}.feature li{color:var(--ivory)!important}.feature li::before{background:var(--crim)!important}
+.tag{color:var(--crim)!important;border-color:rgba(180,22,27,.3)!important}
+.card{background:#FFFDF8!important;border-color:var(--line2)!important;box-shadow:0 26px 50px -36px rgba(22,19,15,.5)}
+.card .k{background:#F4EFE6!important;border-color:var(--line2)!important;color:var(--crim)!important}
+.card::before,.feature::before,.ecard::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(180,22,27,.07),transparent 45%)!important}
+.hcount{color:var(--soft)!important}.hbar{background:rgba(22,19,15,.1)!important}.hbar i{background:linear-gradient(90deg,#B4161B,#C9A97A)!important}
+/* certs */
+.certs{background:linear-gradient(180deg,var(--ink),#EDE5D8 40%,var(--ink))!important}
+.ledger{border-color:var(--line)!important}
+.row{border-color:var(--line)!important}.row:hover,.row:focus-visible{background:linear-gradient(90deg,rgba(180,22,27,.07),transparent)!important}
+.row h3{color:var(--ivory)}.row .iss{color:var(--ivory)!important}.row .sk,.row .dt{color:var(--soft)!important}
+.row::after{background:var(--crim)!important}
+.row .go{border-color:var(--line)!important;color:var(--crim)!important}.row:hover .go{background:var(--crim)!important;color:#fff!important}
+.badge-prog{color:#15803d!important;border-color:rgba(21,128,61,.35)!important}
+.peek{box-shadow:0 30px 70px -20px rgba(22,19,15,.6),0 0 0 1px var(--line)!important}
+/* journey */
+.legs::before{background:linear-gradient(var(--crim),rgba(180,22,27,.15))!important}
+.leg::before{background:var(--ink)!important;border-color:var(--crim)!important}
+.leg.now::before{background:var(--crim)!important;box-shadow:0 0 0 6px rgba(180,22,27,.15)!important}
+.when{color:var(--crim)!important}.org{color:var(--ivory)!important}.leg ul{color:var(--soft)!important}.more{color:var(--crim)!important}
+/* demo */
+#demo{background:#EDE5D8!important}
+.panel{background:#FFFDF8!important;border-color:var(--line2)!important}
+label{color:var(--soft)!important}
+input,select{background:#F8F3EA!important;color:var(--ivory)!important;border-color:var(--line)!important}
+select option{background:#fff!important}
+.out{background:linear-gradient(150deg,#1E1B17,#12100D)!important;border-color:#2a2520!important;color:#F4EFE6}
+.story{color:#F4EFE6!important}.story em{color:#F1A2A5!important}
+/* education & contact */
+.ecard{background:#FFFDF8!important;border-color:var(--line2)!important}.ecard .k{color:var(--crim)!important}
+.contact::before{background:radial-gradient(closest-side,rgba(201,169,122,.35),transparent)!important}
+.contact h2{background:linear-gradient(110deg,#16130F 30%,#B4161B 50%,#16130F 70%)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.mail{color:var(--crim)!important;border-color:var(--line)!important;background-image:linear-gradient(var(--crim),var(--crim))!important}
+footer{border-color:var(--line2)!important;color:var(--soft)!important}
+/* modal */
+.modal{background:rgba(22,19,15,.55)!important}
+.mbox{background:#FFFDF8!important;border-color:var(--line)!important;color:var(--ivory)}
+.x{background:#fff!important;color:var(--ivory)!important;border-color:var(--line)!important}
+.mtags span{background:#F4EFE6!important;border-color:var(--line)!important;color:var(--ivory)}
+.mailp .em{color:var(--ivory)!important}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)!important}.portrait-x{width:min(86%,420px);margin-top:36px}.tk3{grid-template-columns:1fr 1fr}.tk3 .tkcol:last-child{grid-column:1/-1}}
+@media(max-width:640px){.hero .wrap{display:flex!important;flex-direction:column}.portrait-x{order:-1;width:82%;margin:0 auto 30px}.px-pass{left:-14px;bottom:16px;min-width:200px;padding:10px 14px}.px-pass b{font-size:20px}.pp-row>span:not(.pp-plane){font-size:18px}.tk3{grid-template-columns:1fr;padding:20px!important;gap:24px}}
+.wipe.in{opacity:1!important;transform:none!important;filter:none!important}
+#demo pre{color:#F4EFE6!important;background:rgba(0,0,0,.3)!important;border-color:#2a2520!important}#demo pre b{color:#F1A2A5!important}
 </style>
 </head>
 <body class="loading">
@@ -477,20 +597,16 @@ body.ready .avatar{opacity:1;transform:none;transition-delay:.1s}
 <main>
 <section class="hero" id="home"><div class="wrap">
  <div>
-  <div class="namerow">
-   <div class="avatar in1"><div class="av-ring"></div><img src="photo.jpg" alt="Gautham Krishna"><span class="av-dot" title="Just joined Amadeus"></span></div>
-   <div class="nm">
-    <div class="hi in1">Hi, I'm <span class="wave">👋</span></div>
-    <h1 class="split"><span class="w"><span>Gautham</span></span> <span class="w"><em>Krishna</em></span></h1>
-    <div class="joined in2"><span class="jd"></span>Just joined <b>Amadeus</b> · London</div>
-   </div>
+  <div class="nm">
+   <div class="hi in1">Hi, I'm <span class="wave">👋</span></div>
+   <h1 class="split"><span class="w"><span>Gautham</span></span> <span class="w"><em>Krishna</em></span></h1>
   </div>
   <div class="board in1" aria-label="9 to 5 business analyst, 5 to 9 developer">
    <div class="brow"><span class="flaps" data-v="9-5"></span><span class="bl">Business analyst<span class="bsub">Amadeus · London</span></span><span class="bstat on">On duty</span></div>
    <div class="brow"><span class="flaps" data-v="5-9"></span><span class="bl">Developer<span class="bsub">Side projects · after hours</span></span><span class="bstat bd">Boarding</span></div>
   </div>
   <div class="term in2"><span class="pr">~/gautham $</span> <span class="role" id="role"></span></div>
-  <p class="intro in2">From 9 to 5 I turn messy business needs into specs engineers trust. From 5 to 9 I build my own apps, from a UK visa-sponsor checker to a badminton league tracker. Just joined <strong>Amadeus</strong> in London as a Product Definition Analyst.</p>
+  <p class="intro in2">From 9 to 5 I turn messy business needs into specs engineers trust. From 5 to 9 I build my own apps, from a UK visa-sponsor checker to a badminton league tracker. Currently a Product Definition Analyst at <strong>Amadeus</strong> in London.</p>
   <div class="socials in3">
    <a class="s-li" href="https://www.linkedin.com/in/gautham-krishna-tvm/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
    <a class="s-gh" href="https://github.com/gauthamkrishna07" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
@@ -503,14 +619,20 @@ body.ready .avatar{opacity:1;transform:none;transition-delay:.1s}
    <div><b data-count="4">0</b><span>Industries</span></div>
   </div>
  </div>
- <aside class="profile tilt" aria-label="Toolkit">
-    <div class="tk">
-   <div class="tkh"><span>Languages &amp; frameworks</span><small>Developer 5–9</small></div>
-   <div class="logos" id="langs"></div>
-   <div class="tkh" style="margin-top:16px"><span>Tools</span><small>Analyst 9–5</small></div>
-   <div class="logos" id="logos"></div>
-   <div class="tkh" style="margin-top:18px"><span>Business analysis</span><small>Core skills</small></div>
-   <div class="ba" id="ba"></div>
+ <figure class="portrait-x tilt in2">
+  <div class="px-frame"><img src="photo-hero.jpg" alt="Gautham Krishna in a plum suit"></div>
+  <div class="px-ring" aria-hidden="true"></div>
+  <figcaption class="px-pass"><span class="pp-k">Passenger</span><b>Gautham Krishna</b><span class="pp-row"><span><i>From</i>TRV</span><span class="pp-plane" aria-hidden="true">✈</span><span><i>To</i>LON</span></span><span class="pp-k">Product Definition Analyst · Amadeus</span></figcaption>
+ </figure>
+</div></section>
+
+<section class="tkband" id="toolkit"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Toolkit</div><h2>What I <em>work with</em></h2></div><p class="lede" style="max-width:40ch;margin:0">Languages I build with after hours, tools I use on the job, and the analysis skills that tie them together.</p></div>
+ <aside class="profile" aria-label="Toolkit">
+  <div class="tk tk3">
+   <div class="tkcol reveal"><div class="tkh"><span>Languages &amp; frameworks</span><small>Developer 5–9</small></div><div class="logos" id="langs"></div></div>
+   <div class="tkcol reveal"><div class="tkh"><span>Tools</span><small>Analyst 9–5</small></div><div class="logos" id="logos"></div></div>
+   <div class="tkcol reveal"><div class="tkh"><span>Business analysis</span><small>Core skills</small></div><div class="ba" id="ba"></div></div>
   </div>
  </aside>
 </div></section>
@@ -836,11 +958,11 @@ hsize();addEventListener('resize',()=>{hsize();hupdate()});
 document.querySelectorAll('.card .art').forEach(a=>{a.style.transition='transform .2s linear';a.style.overflow='hidden'});
 
 /* ===== parallax + scroll-linked lines ===== */
-const pars=[[document.querySelector('.nm'),-.12],[document.querySelector('.profile'),.06],[document.querySelector('.board'),-.06],[document.querySelector('.avatar'),-.18]];
+const pars=[[document.querySelector('.nm'),-.12],[document.querySelector('.px-frame'),.05],[document.querySelector('.board'),-.06],[document.querySelector('.avatar'),-.18]];
 const lines=[...document.querySelectorAll('.bigline span')];
 const kb=document.querySelector('.feature .mac');if(kb)kb.classList.add('kb');
-document.querySelectorAll('.feature,.ecard,.ledger,.frame').forEach(el=>{el.classList.add('wipe');ro.observe(el)});
-const tick=()=>{const y=scrollY;
+const wipes=[...document.querySelectorAll('.feature,.ecard,.ledger')];wipes.forEach(el=>{el.classList.add('wipe')});const wcheck=()=>{wipes.forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in')})};
+const tick=()=>{const y=scrollY;wcheck();
  if(!RM){if(y<innerHeight*1.2)pars.forEach(([el,k])=>{if(el)el.style.translate=`0 ${y*k}px`});
  lines.forEach(l=>{const r=l.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const sp=+l.dataset.speed;l.style.translate=`${(r.top-innerHeight/2)*sp}px 0`})}
  hupdate()};
